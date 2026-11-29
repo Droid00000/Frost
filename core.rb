@@ -259,7 +259,7 @@ end
 
 BOT = Frost::Tundra.new
 
-Rufus::Scheduler.singleton(max_work_threads: 50)
+Rufus::Scheduler.singleton(max_work_threads: 8)
 
 Discordrb::LOGGER.streams = [Frost::SimpleLogger]
 
