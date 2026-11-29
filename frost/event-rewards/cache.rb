@@ -58,7 +58,6 @@ module EventRoles
       @locker.synchronize(role_id) do
         result = ROLES
                  .insert_conflict
-                 .returning
                  .insert_select(**options)
 
         return unless result

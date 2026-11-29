@@ -6,20 +6,6 @@ module Celebrations
     # @return [Sequel::Dataset]
     GUILDS = BOT.db[:birthday_settings]
 
-    # SQL query to update an existing guild or insert a new one.
-    GUILD_UPSERT = <<~QUERY
-      MERGE INTO birthday_settings main USING (VALUES (?, ?, ?, ?, ?)) AS
-        params (guild_id, setup_at, role_id, channel_id, setup_by) ON main.guild_id = params.guild_id
-      WHEN MATCHED THEN
-        UPDATE SET
-        role_id = COALESCE(params.role_id, main.role_id),
-        channel_id = COALESCE(params.channel_id, main.channel_id)
-      WHEN NOT MATCHED THEN
-        INSERT (guild_id, setup_at, setup_by, role_id, channel_id)
-        VALUES (params.guild_id, params.setup_at, params.setup_by, params.role_id, params.channel_id)
-        RETURNING main.*;
-    QUERY
-
     # SQL query to fuzzy search timezones matching a specific query.
     SEARCH_TIMEZONES = <<~QUERY
       WITH query_words AS MATERIALIZED (
@@ -73,39 +59,35 @@ module Celebrations
       end
     end
 
-    # Update a single guild.
-    # @param guild_id [Integer, Guild] The ID of the guild to update.
-    # @param rest [Hash] All of the parameters to update for the guild.
-    # @return [Hash, nil] The new guild-data, or `nil` if the guild was deleted.
-    def update_guild(guild_id, rest)
-      guild_id = guild_id.resolve_id
-
-      @locker.synchronize(guild_id) do
-        result = GUILDS.where(guild_id:).returning.update(**rest)
-
-        @guilds[guild_id]&.update_state(result[0]) if result.any?
-      end
-    end
-
     # Create or update a guild.
     # @param id [Integer, Guild] The ID of the guild to create.
     # @param role [Role, Integer] The ID of the birthday role for the guild.
     # @param setup_by [User, Member, Integer] The ID of the user configuring the guild.
-    # @param channel [Integer, Channel] The ID of the birthday annoucement channel for the guild.
+    # @param channel [Integer, Channel, nil] The ID of the annoucement channel for the guild.
     # @return [Celebrations::Guild] The guild that was created (or updated if an upsert occured).
     def create_guild(id:, role:, setup_by:, channel:)
       guild_id = id.resolve_id
 
-      list = [
-        guild_id,
-        Time.now.to_i,
-        role.resolve_id,
-        channel.resolve_id,
-        setup_by.resolve_id
-      ]
+      options = {
+        guild_id: guild_id,
+        setup_at: Time.now.to_i,
+        role_id: role.resolve_id,
+        setup_by: setup_by.resolve_id,
+        channel_id: channel&.resolve_id
+      }
+
+      old = {
+        target: :guild_id,
+        update: {
+          role_id: Sequel[:excluded][:role_id],
+          channel_id: Sequel[:excluded][:channel_id]
+        }
+      }
 
       @locker.synchronize(guild_id) do
-        result = BOT.db[GUILD_UPSERT, *list].first
+        result = GUILDS
+                 .insert_conflict(**old)
+                 .insert_select(**options)
 
         if (cached_guild = @guilds[guild_id])
           cached_guild.tap { it.update_state(result) }

@@ -15,16 +15,16 @@ module Moderation
       alert_channel_default = event.bot.channel(settings.channel_id) ? [settings.channel_id] : nil
 
       # These properties can be too large to cram into the custom_id so we have to store it server side.
-      BOT.moderation_cache.modals[event.interaction.id] = [exempt_roles_default, exempt_channels_default]
+      BOT.moderation_cache.modals[event.interaction.id] = exempt_roles_default
     end
 
-    event.show_modal(title: "Settings", custom_id: "automod_settings") do |modal|
+    event.show_modal(title: "Settings", custom_id: "robomod_settings") do |modal|
       modal.label(label: "Alert Channel", description: "The channel where spam alerts should be sent.") do |label|
         label.channel_select(
           max_values: 1,
           required: true,
+          custom_id: "alert_channel",
           default_values: alert_channel_default,
-          custom_id: "alert_channel_#{alert_channel_default&.first&.id || -1}",
           types: %i[
             text
             announcement
@@ -48,8 +48,8 @@ module Moderation
         label.channel_select(
           max_values: 25,
           required: false,
+          custom_id: "exempt_channels",
           default_values: exempt_channels_default,
-          custom_id: "exempt_channels_#{event.interaction.id}",
           types: %i[
             text
             voice
@@ -67,11 +67,13 @@ module Moderation
           style: :short,
           max_length: 30,
           required: false,
+          custom_id: "timeout_duration",
           default_value: timeout_seconds_default,
-          placeholder: "E.g. 5 minutes, 1 hour, 25 days, etc.",
-          custom_id: "timeout_duration_#{timeout_seconds_default || -1}"
+          placeholder: "E.g. 5 minutes, 1 hour, 25 days, etc."
         )
       end
+
+      modal.text_display(content: "-# Psst — members with Admin or Manage Server permissions are always ignored by RoboMod's filters.")
     end
   end
 end

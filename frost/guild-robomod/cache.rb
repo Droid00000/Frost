@@ -6,7 +6,7 @@ module Moderation
     # @return [Sequel::Dataset]
     GUILDS = BOT.db[:robomod_settings]
 
-    # @return [Hash<Integer => Array<Array<Integer>>>]
+    # @return [Hash<Integer => Array<Integer>]
     attr_reader :modals
 
     # SQL query to update an existing guild or insert a new one.
@@ -63,20 +63,6 @@ module Moderation
         result = GUILDS.where(guild_id:).returning(:guild_id)
 
         @guilds.delete(guild_id) if result.delete[0]&.[](:guild_id)
-      end
-    end
-
-    # Update a single guild.
-    # @param guild_id [Integer, Guild] The ID of the guild to update.
-    # @param rest [Hash] All of the parameters to update for the guild.
-    # @return [Hash, nil] The new guild-data, or `nil` if the guild was deleted.
-    def update_guild(guild_id, rest)
-      guild_id = guild_id.resolve_id
-
-      @locker.synchronize(guild_id) do
-        result = GUILDS.where(guild_id:).returning.update(**rest)
-
-        @guilds[guild_id]&.update_state(result[0]) if result.any?
       end
     end
 
