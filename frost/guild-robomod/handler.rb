@@ -3,13 +3,18 @@
 module ModerationCommands
   extend Discordrb::EventContainer
 
-  application_command(:robomod).subcommand(:configure) do |event|
-    Moderation.robomod_configure(event)
+  application_command(:robomod).subcommand(:settings) do |event|
+    Moderation.robomod_settings(event)
   end
 
   application_command(:robomod).subcommand(:disable) do |event|
     event.defer(ephemeral: true)
     Moderation.robomod_disable(event)
+  end
+
+  modal_submit(custom_id: "robomod_settings") do |event|
+    event.defer(ephemeral: true)
+    Moderation.settings_modal_submit(event)
   end
 
   message(private: false) do |event|

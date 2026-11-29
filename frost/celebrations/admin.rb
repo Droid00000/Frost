@@ -40,7 +40,7 @@ module Celebrations
   end
 
   # Update the configuration for a guild.
-  def self.configure_submission(event)
+  def self.configure_submit(event)
     unless event.user.can_administrate?
       event.edit_response(content: REPLY.USER_MISSING_CONFIGURE_PERMISSIONS)
       return
@@ -77,7 +77,7 @@ module Celebrations
     event.edit_response(content: REPLY.CONFIGURE_SUCCESS)
   end
 
-  # Delete an event role.
+  # Disable the celebrations feature.
   def self.birthday_admin_disable(event)
     unless event.user.can_administrate?
       event.edit_response(content: REPLY.USER_MISSING_CONFIGURE_PERMISSIONS)

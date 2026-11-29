@@ -68,13 +68,12 @@ CREATE TABLE IF NOT EXISTS birthday_settings (
 );
 
 -- Holds info about moderation settings.
-CREATE TABLE IF NOT EXISTS robomod_settings (
+CREATE TABLE IF NOT EXISTS automod_settings (
   setup_by BIGINT NOT NULL,
   setup_at BIGINT NOT NULL,
   channel_id BIGINT NOT NULL,
   guild_id BIGINT PRIMARY KEY,
   exempt_roles BIGINT[] NOT NULL,
-  timeout_seconds INTEGER NOT NULL,
   exempt_channels BIGINT[] NOT NULL
 );
 

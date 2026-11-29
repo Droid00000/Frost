@@ -16,6 +16,7 @@ module Boosters
     BOOSTER_ADMIN_ADD_INVALID_ROLE_USER_MAX_ROLE_BELOW: "Your top role is below the selected booster role.",
     BOOSTER_ADMIN_ADD_INVALID_MANAGED_ROLE: "A role managed by an integration cannot be a booster role.",
     GRADIENT_ROLES_DISABLED: "Your role couldn't be edited. This server has disabled gradient roles.",
+    BOT_MAX_ROLE_BELOW_CONFIGURE_TARGET: "The bot's highest role is below the selected booster role.",
     USER_MISSING_CONFIGURE_PERMISSIONS: "You need to have the `manage roles` permission to do this.",
     GUILD_HOIST_ROLE_DELETED: "Your role couldn't be created. This server's hoist role was deleted.",
     GUILD_MAX_ROLE_LIMIT: "Your role couldn't be created. The maximum role limit has been reached.",

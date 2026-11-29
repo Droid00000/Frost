@@ -2,7 +2,7 @@
 
 module EventRoles
   # Configure an event role.
-  def self.event_role_configure(event)
+  def self.event_role_settings(event)
     unless event.user.can_manage_roles?
       event.edit_response(content: REPLY.USER_MISSING_CONFIGURE_PERMISSIONS)
       return
@@ -39,7 +39,7 @@ module EventRoles
   end
 
   # Update the configuration for an event role.
-  def self.configure_submission(event)
+  def self.settings_modal_submit(event)
     unless event.user.can_manage_roles?
       event.edit_response(content: REPLY.USER_MISSING_CONFIGURE_PERMISSIONS)
       return
@@ -69,9 +69,7 @@ module EventRoles
       return
     end
 
-    unless (event_role = BOT.event_roles_cache.fetch_role(id))
-      event_role = BOT.event_roles_cache.create_role(id: id, guild: event.guild)
-    end
+    event_role = BOT.event_roles_cache.create_role(id: id, guild: event.guild)
 
     event.edit_response(
       **BOT.no_mentions,
@@ -82,32 +80,5 @@ module EventRoles
       add: event.get_component("add_members")&.values,
       remove: event.get_component("remove_members")&.values
     )
-  end
-
-  # Delete an event role.
-  def self.event_role_disable(event)
-    unless event.user.can_manage_roles?
-      event.edit_response(content: REPLY.USER_MISSING_CONFIGURE_PERMISSIONS)
-      return
-    end
-
-    id = event.options[:role].to_i
-
-    unless (guild_role = event.guild.role(id))
-      event.edit_response(content: REPLY.GUILD_ROLE_NOT_FOUND)
-      return
-    end
-
-    if guild_role >= event.user.highest_role && !event.user.owner?
-      event.edit_response(content: REPLY.USER_MAX_ROLE_BELOW_CONFIGURE_TARGET)
-      return
-    end
-
-    event.edit_response(
-      **BOT.no_mentions,
-      content: format(REPLY.EVENT_ROLE_DELETE_CONFIGURE_SUCCESS, id)
-    )
-
-    BOT.event_roles_cache.delete_role(id)
   end
 end

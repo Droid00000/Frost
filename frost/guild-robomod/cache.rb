@@ -4,30 +4,28 @@ module Moderation
   # Cached resources for RoboMod.
   class Cache
     # @return [Sequel::Dataset]
-    GUILDS = BOT.db[:robomod_settings]
+    GUILDS = BOT.db[:automod_settings]
 
     # @return [Hash<Integer => Array<Integer>]
     attr_reader :modals
 
     # SQL query to update an existing guild or insert a new one.
     GUILD_UPSERT = <<~QUERY
-      MERGE INTO robomod_settings main USING (VALUES (?, ?, ?, ?, ?, ?, ?)) AS
-        params (guild_id, setup_at, timeout_seconds, channel_id, setup_by, exempt_roles, exempt_channels)
+      MERGE INTO automod_settings main USING (VALUES (?, ?, ?, ?, ?, ?)) AS
+        params (guild_id, setup_at, channel_id, setup_by, exempt_roles, exempt_channels)
           ON main.guild_id = params.guild_id
       WHEN MATCHED THEN
         UPDATE SET
-          channel_id = COALESCE(params.channel_id, main.channel_id),
-          exempt_roles = COALESCE(params.exempt_roles, main.exempt_roles),
-          exempt_channels = COALESCE(params.exempt_channels, main.exempt_channels),
-          timeout_seconds = COALESCE(params.timeout_seconds, main.timeout_seconds)
+          channel_id = params.channel_id,
+          exempt_roles = SELECT DISTINCT UNSET(params.exempt_roles),
+          exempt_channels = SELECT DISTINCT UNSET(params.exempt_channels)
       WHEN NOT MATCHED THEN
-        INSERT (guild_id, setup_at, setup_by, channel_id, timeout_seconds, exempt_roles, exempt_channels)
+        INSERT (guild_id, setup_at, setup_by, channel_id, exempt_roles, exempt_channels)
         VALUES (
           params.guild_id,
           params.setup_at,
           params.setup_by,
           params.channel_id,
-          params.timeout_seconds,
           COALESCE(params.exempt_roles, ARRAY[]::bigint[]),
           COALESCE(params.exempt_channels, ARRAY[]::bigint[])
         )
@@ -72,18 +70,15 @@ module Moderation
     # @param exempt_roles [Array<Integer, Role>] The exempt role IDs for the guild.
     # @param setup_by [User, Member, Integer] The ID of the user configuring the guild.
     # @param exempt_channels [Array<Channel, Role>] The exempt channel IDs for the guild.
-    # @param timeout_duration [Integer] The timeout duration (in seconds) for flagged members.
     # @return [Moderation::Guild] The guild that was created (or updated if an upsert occured).
     def create_guild(
-      id:, exempt_roles:, setup_by:,
-      channel:, exempt_channels:, timeout_duration:
+      id:, channel:, setup_by:, exempt_roles:, exempt_channels:
     )
       guild_id = id.resolve_id
 
       list = [
         guild_id,
         Time.now.to_i,
-        timeout_duration,
         channel.resolve_id,
         setup_by.resolve_id,
         exempt_roles&.map(&:resolve_id),

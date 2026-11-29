@@ -45,7 +45,7 @@ module Frost::Commands
       command.subcommand(:roles, "Manage your event roles.")
 
       command.subcommand_group(:role, "Event Roles") do |group|
-        group.subcommand(:configure, "Configure an event role.")
+        group.subcommand(:settings, "Configure an event role.")
 
         group.subcommand(:disable, "Disable an event role.") do |option|
           option.role(:role, "The event role that you want to disable.", required: true)
@@ -54,7 +54,7 @@ module Frost::Commands
     end
 
     bot.create_application_command(:robomod, "Auto-moderation functionality for link and file spam.", contexts: [:guild], integration_types: [:guild], queue: true, default_permissions: [:administrator]) do |command|
-      command.subcommand(:configure, "Configure the robomod functionality.")
+      command.subcommand(:settings, "Configure the robomod functionality.")
 
       command.subcommand(:disable, "Disable the robomod functionality.")
     end
@@ -73,7 +73,7 @@ module Frost::Commands
       command.subcommand_group(:admin, "Birthday Admin") do |group|
         group.subcommand(:disable, "Disable the birthday perks functionality.")
 
-        group.subcommand(:configure, "Configure the birthday perks functionality.")
+        group.subcommand(:settings, "Configure the birthday perks functionality.")
       end
     end
 
@@ -102,7 +102,7 @@ module Frost::Commands
 
       command.subcommand_group(:admin, "Booster Admin") do |group|
         group.subcommand(:add, "Add a booster to this server.") do |option|
-          option.user(:target, "The member for the booster.", required: true)
+          option.user(:target, "The booster to add to this server.", required: true)
           option.role(:role, "The role to link to the booster.", required: true)
         end
 
@@ -111,11 +111,18 @@ module Frost::Commands
           option.boolean(:prune, "Whether to delete the member's booster role.", required: true)
         end
 
+        group.subcommand(:ban, "Ban a member from using booster perks.") do |option|
+          option.user(:target, "The member to ban from this server.", required: true)
+          option.boolean(:prune, "Whether to delete the member's booster role.", required: true)
+        end
+
+        group.subcommand(:unban, "Unban a member from using booster perks.") do |option|
+          option.user(:target, "The member that should be unbanned from this server.", required: true)
+        end
+
         group.subcommand(:disable, "Disable the booster perks functionality.")
 
-        group.subcommand(:configure, "Configure the booster perks functionality.")
-
-        group.subcommand(:bans, "Manage the members banned from using booster perks.")
+        group.subcommand(:settings, "Configure the booster perks functionality.")
       end
     end
 
