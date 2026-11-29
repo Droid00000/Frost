@@ -47,7 +47,7 @@ module Boosters
     end
 
     member = event.resolved.members[user_id]
-    add_role = member && !member.role?(role.id)
+    add_role = member && !member.role?(role.id) && event.guild.current_bot.can_manage_roles?
     member&.add_role(role, reason: "Booster Roles (Moderator: #{event.user.id})") if add_role
 
     begin
