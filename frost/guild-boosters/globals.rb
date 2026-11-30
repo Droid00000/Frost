@@ -4,30 +4,30 @@ module Boosters
   # Interaction responses.
   REPLY = Frost::Utilities.table(
     BOOSTER_ROLE_CLAIM_SUCCESSFUL: "Your role has been created! You can always edit your role using the </booster role edit:1386237785865850941> command. <:AnyaPeek_Enzo:1276327731113627679>",
-    GUILD_MISSING_ENHANCED_ROLE_COLORS: "This server hasn't enabled [enhanced role styles](<https://support.discord.com/hc/en-us/articles/31444213087255-Enhanced-Role-Styles>).",
-    BOT_MAX_ROLE_BELOW_HOIST_ROLE: "Your role couldn't be created. The bot doesn't have permission to move your role above this server's booster role.",
-    BOOSTER_ROLE_DELETE_SUCCESSFUL: "Your role has been deleted! Feel free to make a new role at any time. <a:YorClap_Maomao:1287269908157038592>",
+    GUILD_MISSING_ENHANCED_ROLE_COLORS: "This server hasn't enabled [enhanced role styles.](<https://support.discord.com/hc/en-us/articles/31444213087255-Enhanced-Role-Styles>)",
     BOOSTER_ROLE_NOT_FOUND: "Your role couldn't be found. Please use the </booster role claim:1386237785865850941> command to claim your role.",
-    BOOSTER_ROLE_DELETE_BOT_MAX_ROLE_BELOW: "Your role couldn't be deleted. The bot's highest role is below your custom role.",
-    BOOSTER_ROLE_EDIT_BOT_MAX_ROLE_BELOW: "Your role couldn't be edited. The bot's highest role is below your custom role.",
+    BOOSTER_ROLE_DELETE_SUCCESSFUL: "Your role has been successfully deleted! <a:YorClap_Maomao:1287269908157038592>",
     BOOSTER_ROLE_EDIT_SUCCESSFUL: "Your role has been successfully edited! <a:LoidClap_Maomao:1276327798104920175>",
-    BOOSTER_ROLE_DELETE_COOLDOWN: "Your role couldn't be deleted. A new role can only be deleted after 5 minutes.",
+    BOOSTER_ROLE_DELETE_BOT_MAX_ROLE_BELOW: "Your role couldn't be deleted. The bot's top role isn't high enough.",
     BOOSTER_ADMIN_ADD_INVALID_ROLE_BOT_MAX_ROLE_BELOW: "The bot's top role is below the selected booster role.",
+    BOOSTER_ROLE_EDIT_BOT_MAX_ROLE_BELOW: "Your role couldn't be edited. The bot's top role isn't high enough.",
+    BOOSTER_ROLE_DELETE_COOLDOWN: "Your role couldn't be deleted. A role can only be deleted after 5 minutes.",
     BOOSTER_ADMIN_ADD_INVALID_ROLE_USER_MAX_ROLE_BELOW: "Your top role is below the selected booster role.",
     BOOSTER_ADMIN_BAN_ALREADY_BANNED: "The target member has already been banned from using booster perks.",
+    BOT_MAX_ROLE_BELOW_HOIST_ROLE: "Your role couldn't be created. The bot's top role isn't high enough.",
     BOOSTER_ADMIN_ADD_INVALID_MANAGED_ROLE: "A role managed by an integration cannot be a booster role.",
     GRADIENT_ROLES_DISABLED: "Your role couldn't be edited. This server has disabled gradient roles.",
-    BOT_MAX_ROLE_BELOW_CONFIGURE_TARGET: "The bot's highest role is below the selected booster role.",
     BOOSTER_ADMIN_UNBAN_NOT_BANNED: "The target member hasn't been banned from using booster perks.",
     USER_MISSING_CONFIGURE_PERMISSIONS: "You need to have the `manage roles` permission to do this.",
     GUILD_HOIST_ROLE_DELETED: "Your role couldn't be created. This server's hoist role was deleted.",
     GUILD_MAX_ROLE_LIMIT: "Your role couldn't be created. The maximum role limit has been reached.",
-    USER_MAX_ROLE_BELOW_CONFIGURE_TARGET: "Your highest role is below the selected booster role.",
+    BOT_MAX_ROLE_BELOW_CONFIGURE_TARGET: "The bot's top role is below the selected booster role.",
     MISSING_START_AND_END_COLORS: "Please provide a start **and** end color for your gradient.",
     BOT_MISSING_PERMISSIONS: "The bot needs to have the `manage roles` permission to do this.",
     BOOSTER_ADMIN_ADD_INVALID_EVERYONE_ROLE: "The `@everyone` role cannot be a booster role.",
     MEMBER_BANNED_BOOSTER_PERKS: "You've been banned from using booster perks in this server.",
     MISSING_START_OR_END_COLORS: "Please provide a start **or** end color for your gradient.",
+    USER_MAX_ROLE_BELOW_CONFIGURE_TARGET: "Your top role is below the selected booster role.",
     BOOSTER_ROLE_NAME_DISALLOWED: "Your role name contains a word that cannot be used.",
     INVALID_START_COLOR: "Please provide a valid start color for your gradient.",
     BOOSTER_ADMIN_ADD_ROLE_DELETED: "The selected booster role does not exist.",
@@ -152,7 +152,7 @@ module Boosters
 
   # Validate a role name for any harmful words or phrases. Strips diacritics.
   def self.invalid_role_name?(input)
-    return true if input.nil? || input.empty?
+    return false if input.nil? || input.empty?
 
     input.unicode_normalize(:nfkd).gsub(/\p{Mn}/, "").match?(ROLE_NAME_REGEX)
   end

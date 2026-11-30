@@ -58,7 +58,7 @@ module Boosters
       )
 
       success = true
-    rescue Sequel::UniqueConstraintViolation
+    rescue Sequel::UniqueConstraintViolation, Sequel::ForeignKeyConstraintViolation
       success = false
     end
 

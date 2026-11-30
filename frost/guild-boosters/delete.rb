@@ -30,7 +30,7 @@ module Boosters
       return
     end
 
-    if (booster.creation_time - Time.now).abs >= 300
+    if (Time.now - booster.creation_time) < 300
       event.edit_response(content: REPLY.BOOSTER_ROLE_DELETE_COOLDOWN)
       return
     end

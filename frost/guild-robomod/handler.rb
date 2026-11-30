@@ -18,6 +18,6 @@ module ModerationCommands
   end
 
   message(private: false) do |event|
-    Moderation.check_message_spam(event)
+    # Moderation.check_message_spam(event)
   end
 end

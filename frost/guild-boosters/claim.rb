@@ -47,6 +47,11 @@ module Boosters
       end
     end
 
+    if hoist_role >= event.guild.current_bot.highest_role
+      event.edit_response(content: REPLY.BOT_MAX_ROLE_BELOW_HOIST_ROLE)
+      return
+    end
+
     payload = {
       name: event.options[:name],
       hoisted: false,
@@ -65,16 +70,17 @@ module Boosters
       return
     end
 
+    # Once the role is made, we're golden and can just do the rest async.
+    event.edit_response(content: REPLY.BOOSTER_ROLE_CLAIM_SUCCESSFUL)
+
     begin
       new_role.move(above: hoist_role, reason: audit_log)
-    rescue Discordrb::Errors::NoPermission
-      new_role.delete(reason: "Booster Roles (Missing Permissions)")
+    rescue Discordrb::Errors::NoPermission, Discordrb::Errors::BadRequest
+      new_role.delete(reason: audit_log)
 
       event.edit_response(content: REPLY.BOT_MAX_ROLE_BELOW_HOIST_ROLE)
       return
     end
-
-    event.edit_response(content: REPLY.BOOSTER_ROLE_CLAIM_SUCCESSFUL)
 
     begin
       event.user.add_roles(new_role, reason: audit_log)
