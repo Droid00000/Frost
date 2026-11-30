@@ -53,7 +53,7 @@ module Boosters
     end
 
     payload = {
-      name: event.options[:name],
+      name: event.options[:name].gsub("\n", " "),
       hoisted: false,
       color: extract_color(event.options[:color]),
       mentionable: false,

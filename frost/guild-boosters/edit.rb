@@ -36,7 +36,7 @@ module Boosters
     end
 
     payload = {
-      name: event.options[:name],
+      name: event.options[:name]&.gsub("\n", " "),
       color: extract_color(event.options[:color]),
       display_icon: extract_icon(event, settings)
     }.compact
