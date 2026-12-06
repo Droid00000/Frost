@@ -36,7 +36,7 @@ module Boosters
     end
 
     payload = {
-      name: event.options[:name]&.gsub("\n", " "),
+      name: event.options[:name]&.gsub(/\R/, " "),
       color: extract_color(event.options[:color]),
       display_icon: extract_icon(event, settings)
     }.compact
@@ -70,7 +70,7 @@ module Boosters
 
     begin
       role.modify(**payload, reason: "Booster Roles (ID: #{event.user.id})")
-    rescue Discordrb::Errors::NoPermission
+    rescue Discordrb::Errors::NoPermission, Discordrb::Errors::NotFound
       event.edit_response(content: REPLY.BOOSTER_ROLE_EDIT_BOT_MAX_ROLE_BELOW)
       return
     end

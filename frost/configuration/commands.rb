@@ -91,13 +91,9 @@ module Frost::Commands
           option.string(:icon, "Provide an emoji for your role icon.", required: false, max: 160)
         end
 
-        group.subcommand(:gradient, "Edit your custom booster role's gradient.") do |option|
-          option.string(:start, "Provide a HEX color for your gradient's start color.", required: false, min: 3, max: 16)
-          option.string(:end, "Provide a HEX color for your gradient's end color.", required: false, min: 3, max: 16)
-          option.boolean(:holographic, "Whether to use the holographic preset for the gradient.", required: false)
-        end
-
         group.subcommand(:delete, "Delete your custom booster role.")
+
+        group.subcommand(:gradient, "Edit your custom booster role's gradient.")
       end
 
       command.subcommand_group(:admin, "Booster Admin") do |group|

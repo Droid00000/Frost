@@ -18,10 +18,10 @@ module Frost::Overview
     MAIN_MENU_GREETING: "Hi! Welcome to my help page. Use the dropdown menu below to view a category.\n\n**About Me**\nI was made by droid00000. My code is open source and can be viewed [here!](https://github.com/Droid00000/Frost)",
     STATISTICS: "**Stats**\nI'm on %s servers with a total of %s members and %s channels.",
     BOOSTERS_MENU_OVERVIEW: "These are the booster settings for your server. Server boosters can be added, removed, banned, and unbanned with the **/booster admin** command group.",
-    BOOSTERS_MENU_ANY_ICON: "**Icon**\nServer boosters may use any custom or unicode emoji as their role icon.",
+    BOOSTERS_MENU_ANY_ICON: "**Icon**\nServer boosters may use any custom or standard emoji as their role icon.",
     BOOSTERS_MENU_MANAGER_INFO: "**Manager**\nBooster perks were enabled in this server by **%s** on <t:%s:D>\n\n",
     BOOSTERS_MENU_HOIST_ROLE_INFO: "**Hoist Role**\nAll newly created roles will be moved above this role: <@&%s>\n\n",
-    BOOSTERS_MENU_NO_EXTERNAL_ICONS: "**Icon**\nServer boosters may only use server and unicode emojis as their role icon.",
+    BOOSTERS_MENU_NO_EXTERNAL_ICONS: "**Icon**\nServer boosters may only use server and standard emojis as their role icon.",
     CELEBRATIONS_MENU_OVERVIEW: "These are the birthday settings for your server. Birthday perks can be enabled, edited, and disabled with the **/birthday admin** command group.",
     CELEBRATIONS_MENU_ROLE_INFO: "**Birthday Role**\nMembers will be given this role on their birthday: <@&%s>\n\n",
     CELEBRATIONS_MENU_CHANNEL_INFO: "**Channel**\nMembers will have their birthdays announced in this channel: <#%s>",
@@ -81,14 +81,14 @@ module Frost::Overview
             description: "Settings for server boosters."
           )
         end
-
-        menu.option(
-          value: "Owner",
-          label: "Settings",
-          emoji: "1449277904147054725",
-          description: "Settings for the application."
-        )
       end
+
+      menu.option(
+        value: "Owner",
+        label: "Settings",
+        emoji: "1449277904147054725",
+        description: "Settings for the application."
+      )
     end
   end
 

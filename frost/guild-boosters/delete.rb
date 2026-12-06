@@ -37,7 +37,7 @@ module Boosters
 
     begin
       role.delete(reason: "Booster Roles (ID: #{event.user.id})")
-    rescue Discordrb::Errors::NoPermission
+    rescue Discordrb::Errors::NoPermission, Discordrb::Errors::NotFound
       event.edit_response(content: REPLY.BOOSTER_ROLE_DELETE_BOT_MAX_ROLE_BELOW)
       return
     end

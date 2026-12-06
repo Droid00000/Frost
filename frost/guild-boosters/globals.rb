@@ -22,29 +22,31 @@ module Boosters
     GUILD_HOIST_ROLE_DELETED: "Your role couldn't be created. This server's hoist role was deleted.",
     GUILD_MAX_ROLE_LIMIT: "Your role couldn't be created. The maximum role limit has been reached.",
     BOT_MAX_ROLE_BELOW_CONFIGURE_TARGET: "The bot's top role is below the selected booster role.",
-    MISSING_START_AND_END_COLORS: "Please provide a start **and** end color for your gradient.",
     BOT_MISSING_PERMISSIONS: "The bot needs to have the `manage roles` permission to do this.",
     BOOSTER_ADMIN_ADD_INVALID_EVERYONE_ROLE: "The `@everyone` role cannot be a booster role.",
     MEMBER_BANNED_BOOSTER_PERKS: "You've been banned from using booster perks in this server.",
-    MISSING_START_OR_END_COLORS: "Please provide a start **or** end color for your gradient.",
     USER_MAX_ROLE_BELOW_CONFIGURE_TARGET: "Your top role is below the selected booster role.",
     BOOSTER_ROLE_NAME_DISALLOWED: "Your role name contains a word that cannot be used.",
-    INVALID_START_COLOR: "Please provide a valid start color for your gradient.",
+    UKNOWN_CREATE_ERROR: "Your role couldn't be created. An unknown error has occured.",
     BOOSTER_ADMIN_ADD_ROLE_DELETED: "The selected booster role does not exist.",
     DELETE_CONFIGURE_SUCCESS: "Booster perks have been successfully disabled.",
     MEMBER_MISSING_BOOST: "You must be a server booster to use this command.",
     BOOSTER_ADMIN_DELETE_SUCCESS: "Successfully removed the target booster.",
-    INVALID_END_COLOR: "Please provide a valid end color for your gradient.",
     BOOSTER_ROLE_ALREADY_CLAIMED: "You've already claimed your custom role.",
     BOOSTER_ADMIN_UNBAN_SUCCESS: "Successfully un-banned the target member.",
-    MISSING_START_COLOR: "Please provide a start color for your gradient.",
     CONFIGURE_SUCCESS: "Booster perks have been successfully configured.",
     BOOSTER_ADMIN_DELETE_FAILURE: "The target booster couldn't be found.",
     BOOSTER_ADMIN_ADD_FAILURE: "The target member is already a booster.",
-    MISSING_END_COLOR: "Please provide an end color for your gradient.",
     BOOSTER_ADMIN_BAN_SUCCESS: "Successfully banned the target member.",
     BOOSTER_ADMIN_ADD_SUCCESS: "Successfully added the target member.",
     GUILD_UNCONFIGURED: "This server hasn't enabled booster perks."
+  )
+
+  # Content for different pages.
+  ELEMENTS = Frost::Utilities.table(
+    HOLOGRAPHIC_CUSTOM_COLORS_UNSUPPORTED: "-# Pssst — the holographic style doesn't allow you to choose custom colors.",
+    HOLOGRAPHIC_GRADIENT_OVERVIEW: "**Holographic**\n-# A gradient-preset with three colors.",
+    CUSTOM_GRADIENT_OVERVIEW: "**Custom**\n-# A custom gradient with two colors."
   )
 
   # Pre-defined colors.
