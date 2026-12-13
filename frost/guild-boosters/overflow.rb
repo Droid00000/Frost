@@ -77,9 +77,11 @@ module Boosters
     begin
       role.modify(**payload, reason: "Booster Roles (ID: #{event.user.id})")
     rescue Discordrb::Errors::NoPermission, Discordrb::Errors::NotFound
-      event.send_message(
+      event.respond(
         content: REPLY.BOOSTER_ROLE_EDIT_BOT_MAX_ROLE_BELOW, ephemeral: true
       )
+
+      return
     end
 
     event.respond(
@@ -119,9 +121,11 @@ module Boosters
     begin
       role.modify(**payload, reason: "Booster Roles (ID: #{event.user.id})")
     rescue Discordrb::Errors::NoPermission, Discordrb::Errors::NotFound
-      event.send_message(
+      event.respond(
         content: REPLY.BOOSTER_ROLE_EDIT_BOT_MAX_ROLE_BELOW, ephemeral: true
       )
+
+      return
     end
 
     event.respond(
@@ -168,9 +172,11 @@ module Boosters
     begin
       role.modify(**payload, reason: "Booster Roles (ID: #{event.user.id})")
     rescue Discordrb::Errors::NoPermission, Discordrb::Errors::NotFound
-      event.send_message(
+      event.respond(
         content: REPLY.BOOSTER_ROLE_EDIT_BOT_MAX_ROLE_BELOW, ephemeral: true
       )
+
+      return
     end
 
     event.respond(
