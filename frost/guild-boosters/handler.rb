@@ -16,7 +16,7 @@ module BoosterCommands
   end
 
   modal_submit(custom_id: "booster_role_gradient") do |event|
-    Booster.booster_role_gradient_modal(event)
+    Boosters.booster_role_gradient_modal(event)
   end
 
   application_command(:booster).group(:role) do |group|

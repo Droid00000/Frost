@@ -4,7 +4,7 @@ module Boosters
   # Checks that must occur before using an overflow menu.
   def self.booster_role_gradient_preconditions(event)
     unless event.user.premium_since
-      event.send_message(
+      event.respond(
         content: REPLY.MEMBER_MISSING_BOOST, ephemeral: true
       )
 
@@ -12,7 +12,7 @@ module Boosters
     end
 
     unless event.guild_features.include?(:ENHANCED_ROLE_COLORS)
-      event.send_message(
+      event.respond(
         content: REPLY.GUILD_MISSING_ENHANCED_ROLE_COLORS, ephemeral: true
       )
 
@@ -20,7 +20,7 @@ module Boosters
     end
 
     unless event.guild.bot.can_manage_roles?
-      event.send_message(
+      event.respond(
         content: REPLY.BOT_MISSING_PERMISSIONS, ephemeral: true
       )
 
@@ -28,7 +28,7 @@ module Boosters
     end
 
     unless (settings = BOT.boosters_cache.fetch_guild(event.guild_id))
-      event.send_message(
+      event.respond(
         content: REPLY.GUILD_UNCONFIGURED, ephemeral: true
       )
 
@@ -36,7 +36,7 @@ module Boosters
     end
 
     if settings.no_gradient?
-      event.send_message(
+      event.respond(
         content: REPLY.GRADIENT_ROLES_DISABLED, ephemeral: true
       )
 
@@ -44,7 +44,7 @@ module Boosters
     end
 
     if settings.banned?(event.user.id)
-      event.send_message(
+      event.respond(
         content: REPLY.MEMBER_BANNED_BOOSTER_PERKS, ephemeral: true
       )
 
@@ -54,7 +54,7 @@ module Boosters
     booster = settings.fetch_booster(event.user.id)
 
     if !booster || !(role = event.guild.role(booster.role_id))
-      event.send_message(
+      event.respond(
         content: REPLY.BOOSTER_ROLE_NOT_FOUND, ephemeral: true
       )
 
@@ -82,7 +82,7 @@ module Boosters
       )
     end
 
-    event.send_message(
+    event.respond(
       content: REPLY.BOOSTER_ROLE_EDIT_SUCCESSFUL, ephemeral: true
     )
 
@@ -103,7 +103,7 @@ module Boosters
       disabled: false
     )
 
-    event.update_message(components: ui, has_components: true)
+    event.interaction.message.edit(components: ui, has_components: true)
   end
 
   # Remove a custom or holographic gradient from a booster role.
@@ -124,7 +124,7 @@ module Boosters
       )
     end
 
-    event.send_message(
+    event.respond(
       content: REPLY.BOOSTER_ROLE_EDIT_SUCCESSFUL, ephemeral: true
     )
 
@@ -132,12 +132,14 @@ module Boosters
 
     ui.modify_overflow_menu_item(
       "booster_gradient_set_custom",
-      label: "Apply Gradient"
+      label: "Apply Gradient",
+      disabled: false
     )
 
     ui.modify_overflow_menu_item(
       "booster_gradient_set_holographic",
-      label: "Apply Gradient"
+      label: "Apply Gradient",
+      disabled: false
     )
 
     ui.modify_overflow_menu_item(
@@ -150,7 +152,7 @@ module Boosters
       disabled: true
     )
 
-    event.update_message(components: ui, has_components: true)
+    event.interaction.message.edit(components: ui, has_components: true)
   end
 
   # Set the holographic gradient-preset for a booster role.
@@ -171,7 +173,7 @@ module Boosters
       )
     end
 
-    event.send_message(
+    event.respond(
       content: REPLY.BOOSTER_ROLE_EDIT_SUCCESSFUL, ephemeral: true
     )
 
@@ -197,7 +199,7 @@ module Boosters
       disabled: false
     )
 
-    event.update_message(components: ui, has_components: true)
+    event.interaction.message.edit(components: ui, has_components: true)
   end
 
   # Open a modal containing two color-pickers for a booster role's gradient.

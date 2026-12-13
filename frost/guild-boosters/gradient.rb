@@ -52,7 +52,9 @@ module Boosters
     event.edit_response(flags: flags) do |_, ui|
       # The entire response is wrapped in a container.
       ui.container(spoiler: false) do |container|
-        container.text_display(content: "### Role Styles")
+        container.text_display(
+          content: "### **Gradient Settings**"
+        )
 
         container.separator(divider: true, spacing: :small)
 
