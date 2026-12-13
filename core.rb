@@ -64,7 +64,7 @@ module Frost
 
         next if (messages = LOG_MESSAGES.shift(5000)).empty?
 
-        File.write("logs.txt", "#{messages.join("\n")}\n", mode: "a")
+        File.write("logs.txt", messages.join("\n") << "\n", mode: "a")
       end
     end
 
@@ -72,7 +72,7 @@ module Frost
 
     # Add a message to the array.
     def self.puts(message)
-      LOG_MESSAGES.push(message)
+      LOG_MESSAGES << message
     end
   end
 
