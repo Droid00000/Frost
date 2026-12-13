@@ -3,8 +3,16 @@
 module BoosterCommands
   extend Discordrb::EventContainer
 
-  overflow_menu(custom_id: /booster_role_gradient./) do |event|
-    Boosters.booster_role_gradient_menu(event)
+  overflow_menu(custom_id: "booster_gradient_set_holographic") do |event|
+    Boosters.booster_role_gradient_set_holographic(event)
+  end
+
+  overflow_menu(custom_id: "booster_gradient_set_custom") do |event|
+    Boosters.booster_role_gradient_set_custom(event)
+  end
+
+  overflow_menu(custom_id: /booster_gradient_delete./) do |event|
+    Boosters.booster_role_gradient_reset(event)
   end
 
   modal_submit(custom_id: "booster_role_gradient") do |event|
