@@ -45,7 +45,7 @@ module EventRoles
       return
     end
 
-    id = event.get_component("event_role").values[0]
+    id = event.find_component("event_role").values[0]
 
     unless (guild_role = event.guild.role(id))
       event.edit_response(content: REPLY.GUILD_ROLE_NOT_FOUND)
@@ -77,8 +77,8 @@ module EventRoles
     )
 
     event_role&.modify_users(
-      add: event.get_component("add_members")&.values,
-      remove: event.get_component("remove_members")&.values
+      add: event.find_component("add_members")&.values,
+      remove: event.find_component("remove_members")&.values
     )
   end
 end

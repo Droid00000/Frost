@@ -50,10 +50,9 @@ module Boosters
       return
     end
 
-    roles = event.get_component("role_picker")
+    roles = event.find_component("role_picker")
+    features = event.find_component("features")
     selected_role = event.guild.role(roles.values.first)
-
-    features = event.get_component("features")
     external_icons = features.values.include?("external_icons")
     gradient_colors = features.values.include?("gradient_colors")
 

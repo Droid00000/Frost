@@ -179,6 +179,7 @@ module Frost
       @config = Configuration.new.freeze
 
       bot = {
+        log_mode: :debug,
         ignore_bots: true,
         token: @config.bot_token,
         intents: %i[
@@ -261,7 +262,7 @@ BOT = Frost::Tundra.new
 
 Rufus::Scheduler.singleton(max_work_threads: 8)
 
-Discordrb::LOGGER.streams = [Frost::SimpleLogger]
+Discordrb::LOGGER.streams = [Frost::SimpleLogger, $stdout]
 
 Dir["frost/**/*.rb"].each { |file| require_relative file }
 

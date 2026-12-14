@@ -46,8 +46,8 @@ module Celebrations
       return
     end
 
-    roles = event.get_component("role_picker")
-    channels = event.get_component("channel_picker")
+    roles = event.find_component("role_picker")
+    channels = event.find_component("channel_picker")
     selected_role = event.guild.role(roles.values.first)
 
     if selected_role && selected_role > event.user.top_role && !event.user.owner?

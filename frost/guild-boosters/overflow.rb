@@ -69,8 +69,8 @@ module Boosters
     return unless (role = booster_role_gradient_preconditions(event))
 
     payload = {
-      primary_color: event.get_component("primary").value,
-      secondary_color: event.get_component("secondary").value,
+      primary_color: event.find_component("primary").value,
+      secondary_color: event.find_component("secondary").value,
       tertiary_color: nil
     }
 
@@ -105,7 +105,7 @@ module Boosters
       disabled: false
     )
 
-    event.interaction.message.edit(components: ui, has_components: true)
+    event.interaction.message.edit(components: ui)
   end
 
   # Remove a custom or holographic gradient from a booster role.
@@ -156,7 +156,7 @@ module Boosters
       disabled: true
     )
 
-    event.interaction.message.edit(components: ui, has_components: true)
+    event.interaction.message.edit(components: ui)
   end
 
   # Set the holographic gradient-preset for a booster role.
@@ -205,7 +205,7 @@ module Boosters
       disabled: false
     )
 
-    event.interaction.message.edit(components: ui, has_components: true)
+    event.interaction.message.edit(components: ui)
   end
 
   # Open a modal containing two color-pickers for a booster role's gradient.
