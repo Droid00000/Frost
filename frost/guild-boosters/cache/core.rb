@@ -57,7 +57,7 @@ module Boosters
     # @param role [Role, Integer] The ID of the hoist role for the guild.
     # @param features [Integer] The features for the guild combined as a bitfield.
     # @param setup_by [User, Member, Integer] The ID of the user configuring the guild.
-    # @return [Boosters::Guild] The guild that was created (or updated if an upsert occured).
+    # @return [Symbol] Will be `:GUILD_ROW_CREATE` for an INSERT or `:GUILD_ROW_UPDATE` otherwise.
     def create_guild(id:, role:, features:, setup_by:)
       guild_id = id.resolve_id
 
@@ -87,6 +87,8 @@ module Boosters
         else
           @guilds[result[:guild_id]] = Guild.new(result)
         end
+
+        cached_guild ? :GUILD_ROW_UPDATE : :GUILD_ROW_CREATE
       end
     end
   end

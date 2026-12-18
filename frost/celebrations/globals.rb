@@ -9,7 +9,8 @@ module Celebrations
     INVALID_CONFIGURE_TARGET_EVERYONE_ROLE: "The `@everyone` role cannot be the birthday role.",
     INVALID_CONFIGURE_TARGET_MANAGED_ROLE: "A role managed by an integration cannot be the birthday role.",
     GUILD_UNCONFIGURED: "This server hasn't enabled birthday perks.",
-    DELETE_CONFIGURE_SUCCESS: "Successfully disabled birthday perks for this server."
+    CONFIGURE_SUCCESS_CREATE: "Birthday perks have been successfully enabled.",
+    CONFIGURE_SUCCESS_UPDATE: "Birthday perks have been successfully updated."
   )
 
   # Default timezones for autocomplete.

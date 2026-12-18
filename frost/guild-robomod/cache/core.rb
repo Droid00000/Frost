@@ -6,9 +6,6 @@ module Moderation
     # @return [Sequel::Dataset]
     GUILDS = BOT.db[:automod_settings]
 
-    # @return [Hash<Integer => Array<Integer>]
-    attr_reader :modals
-
     # SQL query to update an existing guild or insert a new one.
     GUILD_UPSERT = <<~QUERY
       MERGE INTO automod_settings main USING (VALUES (?, ?, ?, ?, ?, ?)) AS
@@ -17,8 +14,8 @@ module Moderation
       WHEN MATCHED THEN
         UPDATE SET
           channel_id = params.channel_id,
-          exempt_roles = SELECT DISTINCT UNSET(params.exempt_roles),
-          exempt_channels = SELECT DISTINCT UNSET(params.exempt_channels)
+          exempt_roles = params.exempt_roles,
+          exempt_channels = params.exempt_channels
       WHEN NOT MATCHED THEN
         INSERT (guild_id, setup_at, setup_by, channel_id, exempt_roles, exempt_channels)
         VALUES (
@@ -26,8 +23,8 @@ module Moderation
           params.setup_at,
           params.setup_by,
           params.channel_id,
-          COALESCE(params.exempt_roles, ARRAY[]::bigint[]),
-          COALESCE(params.exempt_channels, ARRAY[]::bigint[])
+          params.exempt_roles,
+          params.exempt_channels
         )
         RETURNING main.*;
     QUERY
@@ -37,7 +34,6 @@ module Moderation
     # Discord. Make sure to turn off any other bot containers.
     def initialize
       @guilds = {}
-      @modals = {}
       @locker = Frost::Locker.new
 
       GUILDS.order(Sequel.asc(:guild_id))
@@ -70,7 +66,7 @@ module Moderation
     # @param exempt_roles [Array<Integer, Role>] The exempt role IDs for the guild.
     # @param setup_by [User, Member, Integer] The ID of the user configuring the guild.
     # @param exempt_channels [Array<Channel, Role>] The exempt channel IDs for the guild.
-    # @return [Moderation::Guild] The guild that was created (or updated if an upsert occured).
+    # @return [Symbol] Will be `:GUILD_ROW_CREATE` for an INSERT and `:GUILD_ROW_UPDATE` otherwise.
     def create_guild(
       id:, channel:, setup_by:, exempt_roles:, exempt_channels:
     )
@@ -81,18 +77,26 @@ module Moderation
         Time.now.to_i,
         channel.resolve_id,
         setup_by.resolve_id,
-        exempt_roles&.map(&:resolve_id),
-        exempt_channels&.map(&:resolve_id)
+
+        Sequel.pg_array(
+          exempt_roles&.map(&:resolve_id)&.uniq || []
+        ),
+
+        Sequel.pg_array(
+          exempt_channels&.map(&:resolve_id)&.uniq || []
+        )
       ]
 
       @locker.synchronize(guild_id) do
-        result = BOT.db.run(GUILD_UPSERT, *list).first
+        result = BOT.db.fetch(GUILD_UPSERT, *list).first
 
         if (cached_guild = @guilds[guild_id])
           cached_guild.tap { it.update_state(result) }
         else
           @guilds[result[:guild_id]] = Guild.new(result)
         end
+
+        cached_guild ? :GUILD_ROW_UPDATE : :GUILD_ROW_CREATE
       end
     end
   end

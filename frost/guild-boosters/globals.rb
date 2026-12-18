@@ -31,10 +31,11 @@ module Boosters
     BOOSTER_ADMIN_ADD_ROLE_DELETED: "The selected booster role does not exist.",
     DELETE_CONFIGURE_SUCCESS: "Booster perks have been successfully disabled.",
     MEMBER_MISSING_BOOST: "You must be a server booster to use this command.",
+    CONFIGURE_SUCCESS_CREATE: "Booster perks have been successfully enabled.",
+    CONFIGURE_SUCCESS_UPDATE: "Booster perks have been successfully updated.",
     BOOSTER_ADMIN_DELETE_SUCCESS: "Successfully removed the target booster.",
     BOOSTER_ROLE_ALREADY_CLAIMED: "You've already claimed your custom role.",
     BOOSTER_ADMIN_UNBAN_SUCCESS: "Successfully un-banned the target member.",
-    CONFIGURE_SUCCESS: "Booster perks have been successfully configured.",
     BOOSTER_ADMIN_DELETE_FAILURE: "The target booster couldn't be found.",
     BOOSTER_ADMIN_ADD_FAILURE: "The target member is already a booster.",
     BOOSTER_ADMIN_BAN_SUCCESS: "Successfully banned the target member.",
@@ -124,7 +125,7 @@ module Boosters
   # Regex for matching offensive language.
   ROLE_NAME_REGEX = /fag|f@g|bitch|b1tch|faggot|whore|wh0re|tranny|tr@nny|nigger|nigga|faggot|nibba|n1g|n1gger|nigaboo|n1gga|n i g g e r|n i g g a|@everyone|r34|porn|hentai|sakimichan|patron only|pornhub|\.gg|xxxvideos|xvideos|retard|retarded|porno|deepfake|erection|thirst trap|erection|khyleri|dyke|anus|anal|blowjob|boner|cum|chink|chinky|paki|futanari|titjob|boobjob|scat|jizz|gangbang|chingchong|ziggaboo|mexcrement|kill yourself|kys|clit|orgasm|semen|foreskin|cock|ahegao|pedophile|pedophille|autist|pedos|gook|negro|\brape|raper\b|rapist|slut|fellatio|cuck|\.com|\.org|\.net|pussy|penis|uterus|cnc|bdsm|cunt|kink|kinky|discord\.gg|join my server|thighs|th1ghs|smut|wanker|vulva|wank|titty|topless|\btit\b|tits|swinger|hitler|swastika|strapon|spooge|jizz|shibari|cumshot|shemale|sex|chaturbate|scat|masochist|scissoring|schlong|shibari|sadism|raping|queef|pornography|pissing|pegging|pegged|paedophile|orgy|pedobear|ponyplay|nympho|nudes|nude|octopussy|omorashi|masturbate|milf|dilf|lolita|missionary|missionary style|m!ssionary style|m!ss!onary style|m!ss!0nary style|d0ggy style| kike|incest|nhentai|jailbait|handjob|g-spot|futanari|fisting|fingering|femdom|squirting|ecchi|ejaculation|erotic|doggiestyle|doggy style|doggystyle|deepthroat|date rape|daterape|dildo|clit|clitoris|camgirl|camslut|camwhore|butthole|anal|bitches|black cock|erotic|disboard|invite\.gg|higger|nate higgers|gooner|kys|kms|s3x/i
 
-  # Extract a 16-bit color code serialized as an integer.
+  # Extract a color code serialized as a 16-bit integer.
   def self.extract_color(input)
     return if input.nil? || input.empty?
 

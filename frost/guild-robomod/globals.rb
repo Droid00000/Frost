@@ -3,7 +3,13 @@
 module Moderation
   # Interaction responses.
   REPLY = Frost::Utilities.table(
-    USER_MISSING_CONFIGURE_PERMISSIONS: "You need to have the `administrator` permission to do this."
+    BOT_MISSING_SEND_MESSAGE_PERMISSIONS: "The bot needs to have the `send messages` permission in the alert channel.",
+    USER_MISSING_CONFIGURE_PERMISSIONS: "You need to have the `administrator` permission to do this.",
+    CONFIGURE_EXEMPT_ROLE_TOO_HIGH: "Your highest role is below the following exempt role: <@&%s>",
+    DELETE_CONFIGURE_SUCCESS: "RoboMod has been successfully disabled.",
+    CONFIGURE_SUCCESS_UPDATE: "RoboMod has been successfully updated.",
+    CONFIGURE_SUCCESS_CREATE: "RoboMod has been successfully enabled.",
+    GUILD_UNCONFIGURED: "This server hasn't enabled RoboMod."
   )
 
   # Content for alert messages.

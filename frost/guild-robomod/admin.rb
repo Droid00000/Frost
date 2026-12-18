@@ -12,9 +12,6 @@ module Moderation
       exempt_roles_default = settings.exempt_roles.select { event.guild.role(it) }
       exempt_channels_default = settings.exempt_channels.select { event.bot.channel(it) }
       alert_channel_default = event.bot.channel(settings.channel_id) ? [settings.channel_id] : nil
-
-      # This property can be too large to cram into the custom_id so we have to store it server side.
-      BOT.moderation_cache.modals[event.interaction.id] = exempt_roles_default
     end
 
     event.show_modal(title: "Settings", custom_id: "robomod_settings") do |modal|
@@ -38,8 +35,8 @@ module Moderation
         label.role_select(
           max_values: 25,
           required: false,
-          default_values: exempt_roles_default,
-          custom_id: "exempt_roles_#{event.interaction.id}"
+          custom_id: "exempt_roles",
+          default_values: exempt_roles_default
         )
       end
 
@@ -62,6 +59,68 @@ module Moderation
       end
 
       modal.text_display(content: "-# Psst — members with Admin or Manage Server permissions are always ignored by RoboMod's filters.")
+    end
+  end
+
+  # Update the configuration for a guild.
+  def self.settings_modal_submit(event)
+    unless event.user.can_administrate?
+      event.edit_response(content: REPLY.USER_MISSING_CONFIGURE_PERMISSIONS)
+      return
+    end
+
+    exempt_roles = event.find_component("exempt_roles")&.values
+    alert_channel = event.find_component("alert_channel").values[0]
+    exempt_channels = event.find_component("exempt_channels")&.values
+
+    unless event.user.owner?
+      max_role = event.user.highest_role
+
+      role = exempt_roles&.find do |role_id|
+        (role = event.guild.role(role_id)) && role >= max_role
+      end
+
+      if role
+        event.edit_response(
+          **BOT.no_mentions,
+          content: format(REPLY.CONFIGURE_EXEMPT_ROLE_TOO_HIGH, role.id)
+        )
+
+        return
+      end
+    end
+
+    unless event.guild.current_bot.can_send_messages?(alert_channel)
+      event.edit_response(content: REPLY.BOT_MISSING_SEND_MESSAGE_PERMISSIONS)
+      return
+    end
+
+    action = BOT.moderation_cache.create_guild(
+      id: event.guild_id,
+      setup_by: event.user,
+      channel: alert_channel,
+      exempt_roles: exempt_roles,
+      exempt_channels: exempt_channels
+    )
+
+    if action == :GUILD_ROW_UPDATE
+      event.edit_response(content: REPLY.CONFIGURE_SUCCESS_UPDATE)
+    else
+      event.edit_response(content: REPLY.CONFIGURE_SUCCESS_CREATE)
+    end
+  end
+
+  # Disable the robomod filter.
+  def self.robomod_disable(event)
+    unless event.user.can_administrate?
+      event.edit_response(content: REPLY.USER_MISSING_CONFIGURE_PERMISSIONS)
+      return
+    end
+
+    if BOT.moderation_cache.delete_guild(event.guild_id)
+      event.edit_response(content: REPLY.DELETE_CONFIGURE_SUCCESS)
+    else
+      event.edit_response(content: REPLY.GUILD_UNCONFIGURED)
     end
   end
 end

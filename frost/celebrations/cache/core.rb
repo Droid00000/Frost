@@ -64,7 +64,7 @@ module Celebrations
     # @param role [Role, Integer] The ID of the birthday role for the guild.
     # @param setup_by [User, Member, Integer] The ID of the user configuring the guild.
     # @param channel [Integer, Channel, nil] The ID of the annoucement channel for the guild.
-    # @return [Celebrations::Guild] The guild that was created (or updated if an upsert occured).
+    # @return [Symbol] Will be `:GUILD_ROW_CREATE` for an INSERT or `:GUILD_ROW_UPDATE` otherwise.
     def create_guild(id:, role:, setup_by:, channel:)
       guild_id = id.resolve_id
 
@@ -94,6 +94,8 @@ module Celebrations
         else
           @guilds[result[:guild_id]] = Guild.new(result)
         end
+
+        cached_guild ? :GUILD_ROW_UPDATE : :GUILD_ROW_CREATE
       end
     end
   end

@@ -67,13 +67,17 @@ module Celebrations
       return
     end
 
-    BOT.celebrations_cache.create_guild(
+    action = BOT.celebrations_cache.create_guild(
       id: event.guild_id,
       role: selected_role,
       setup_by: event.user,
       channel: channels.values.first
     )
 
-    event.edit_response(content: REPLY.CONFIGURE_SUCCESS)
+    if action == :GUILD_ROW_UPDATE
+      event.edit_response(content: REPLY.CONFIGURE_SUCCESS_UPDATE)
+    else
+      event.edit_response(content: REPLY.CONFIGURE_SUCCESS_CREATE)
+    end
   end
 end
