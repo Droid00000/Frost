@@ -24,5 +24,5 @@ Rufus::Scheduler.singleton.cron "19 15 * * *" do
   new_name = "📖 #{date.strftime('%B')} #{ordinal_date_day} 3PM GMT"
 
   # Update the channel name on Discord.
-  config.channel&.modify(name: new_name, reason: "Update Release Date")
+  config.channel&.modify(name: new_name, reason: "New Release Date")
 end

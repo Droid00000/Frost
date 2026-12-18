@@ -10,7 +10,6 @@ module CelebrationCommands
 
   application_command(:birthday).group(:admin) do |group|
     group.subcommand(:settings) do |event|
-      event.defer(ephemeral: true)
       Celebrations.birthday_admin_settings(event)
     end
 

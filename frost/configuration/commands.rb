@@ -3,8 +3,6 @@
 module Frost::Commands
   # Register all of the application commands for the bot.
   def self.register_application_commands(bot)
-    bot.register_application_command(:info, "View information about the bot.", contexts: %i[guild bot_dm private_channel], integration_types: %i[user guild], queue: true)
-
     bot.create_application_command(:hug, "Hug another user.", contexts: %i[guild bot_dm private_channel], integration_types: %i[user guild], queue: true) do |option|
       option.user(:target, "Who do you want to hug?", required: true)
     end

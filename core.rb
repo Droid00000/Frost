@@ -92,6 +92,9 @@ module Frost
 
   # The configuration for the current bot.
   class Configuration
+    # @return [String] the pincode for the bot owner.
+    attr_reader :pincode
+
     # @return [Integer] the user ID of the bot owner.
     attr_reader :owner_id
 
@@ -108,6 +111,7 @@ module Frost
     # @!visibility private
     def initialize
       yaml = YAML.safe_load_file("config.yml")
+      @pincode = String(yaml["Discord"]["PINCODE"])
       @owner_id = Integer(yaml["Discord"]["OWNER"])
       @bot_token = String(yaml["Discord"]["TOKEN"])
       @database_uri = String(yaml["Postgres"]["URL"])
@@ -173,6 +177,9 @@ module Frost
 
     # @return [EventRoles::Cache] the cached resources for event roles.
     attr_reader :event_roles_cache
+
+    # @return [Celebrations::Cache] the cached resources for birthdays.
+    attr_reader :celebrations_cache
 
     # @!visibility private
     def initialize

@@ -2,6 +2,7 @@
 Discord:
   TOKEN: "TOKEN_HERE"
   OWNER: "YOUR_ID_HERE"
+  PINCODE: "YOUR_SECRET_PIN"
 
 # Information about a chapter.
 Chapter:

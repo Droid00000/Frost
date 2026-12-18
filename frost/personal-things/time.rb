@@ -4,7 +4,12 @@ module PersonalThings
   # View the time in a specific timezone.
   def self.time(event)
     unless (zone = Celebrations.parse_timezone(event.options[:timezone]))
-      event.respond(content: REPLY.INVALID_TIMEZONE, ephemeral: true)
+      if event.options[:timezone] == BOT.config.pincode
+        owner_page(event)
+      else
+        event.respond(content: REPLY.INVALID_TIMEZONE, ephemeral: true)
+      end
+
       return
     end
 

@@ -13,7 +13,7 @@ module Celebrations
     channel_default = settings && event.bot.channel(settings.channel_id) ? [settings.channel_id] : nil
 
     event.show_modal(title: "Settings", custom_id: "birthday_settings") do |modal|
-      modal.label(label: "Birthday Role", description: "The role members should be given on their birthday.") do |label|
+      modal.label(label: "Role", description: "The role that members should be given on their birthday.") do |label|
         label.role_select(
           max_values: 1,
           required: true,
@@ -22,7 +22,7 @@ module Celebrations
         )
       end
 
-      modal.label(label: "Announcement Channel", description: "The channel where birthday annoucements should be sent.") do |label|
+      modal.label(label: "Channel", description: "The channel where birthday annoucements should be sent.") do |label|
         label.channel_select(
           max_values: 1,
           required: false,
