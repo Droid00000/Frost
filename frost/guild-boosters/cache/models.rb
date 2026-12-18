@@ -18,12 +18,6 @@ module Boosters
     # @return [Integer] the feature flags combined as a bitfield.
     attr_reader :features
 
-    # @return [Integer] the ID of the user who enabled booster perks.
-    attr_reader :setup_by
-
-    # @return [Integer] the unix time at when booster perks were enabled.
-    attr_reader :setup_at
-
     # @return [Sequel::Dataset]
     BANS = BOT.db[:banned_boosters]
 
@@ -262,8 +256,6 @@ module Boosters
       @id = new_state[:guild_id]
       @role_id = new_state[:role_id]
       @features = new_state[:features]
-      @setup_by = new_state[:setup_by]
-      @setup_at = new_state[:setup_at]
     end
   end
 

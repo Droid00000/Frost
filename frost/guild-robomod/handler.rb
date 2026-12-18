@@ -17,7 +17,11 @@ module ModerationCommands
     Moderation.settings_modal_submit(event)
   end
 
-  message(private: false) do |event|
-    # Moderation.check_message_spam(event)
+  message_update do |event|
+    Moderation.check_message_spam(event)
+  end
+
+  message_create do |event|
+    Moderation.check_message_spam(event)
   end
 end
