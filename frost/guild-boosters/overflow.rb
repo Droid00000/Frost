@@ -69,7 +69,7 @@ module Boosters
     return unless (role = booster_role_gradient_preconditions(event))
 
     payload = {
-      primary_color: event.find_component("primary").value,
+      color: event.find_component("primary").value,
       secondary_color: event.find_component("secondary").value,
       tertiary_color: nil
     }
