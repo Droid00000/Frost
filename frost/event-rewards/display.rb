@@ -42,7 +42,7 @@ module EventRoles
           if before_role_id && roles.any? { it.id < before_role_id }
             menu.option(
               label: "Back",
-              emoji: 1_557_209_200_462_135_296,
+              emoji: 1_583_674_002_105_180_170,
               value: "role_back_id=#{before_role_id}",
               description: "Go back by a single page."
             )
@@ -51,7 +51,7 @@ module EventRoles
           if single_page || (next_role_id && roles.any? { it.id > next_role_id })
             menu.option(
               label: "Forward",
-              emoji: 1_557_209_202_211_168_318,
+              emoji: 1_583_673_838_686_969_988,
               value: "role_next_id=#{next_role_id}",
               description: "Go forward by a single page."
             )
@@ -109,7 +109,7 @@ module EventRoles
           if before_role_id && roles.any? { it.id < before_role_id }
             menu.option(
               label: "Back",
-              emoji: 1_557_209_200_462_135_296,
+              emoji: 1_583_674_002_105_180_170,
               value: "role_back_id=#{before_role_id}",
               description: "Go back by a single page."
             )
@@ -118,7 +118,7 @@ module EventRoles
           if next_role_id && roles.any? { it.id > next_role_id }
             menu.option(
               label: "Forward",
-              emoji: 1_557_209_202_211_168_318,
+              emoji: 1_583_673_838_686_969_988,
               value: "role_next_id=#{next_role_id}",
               description: "Go forward by a single page."
             )

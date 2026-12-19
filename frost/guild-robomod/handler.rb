@@ -18,10 +18,10 @@ module ModerationCommands
   end
 
   message_update do |event|
-    Moderation.check_message_spam(event)
+    # Moderation.check_message_spam(event)
   end
 
   message_create do |event|
-    Moderation.check_message_spam(event)
+    # Moderation.check_message_spam(event)
   end
 end
