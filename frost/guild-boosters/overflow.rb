@@ -113,7 +113,7 @@ module Boosters
     return unless (role = booster_role_gradient_preconditions(event))
 
     payload = {
-      primary_color: nil,
+      color: nil,
       tertiary_color: nil,
       secondary_color: nil
     }
@@ -136,7 +136,7 @@ module Boosters
 
     ui.modify_overflow_menu_item(
       "booster_gradient_set_custom",
-      label: "Apply Gradient",
+      label: "Create Gradient",
       disabled: false
     )
 
@@ -164,7 +164,7 @@ module Boosters
     return unless (role = booster_role_gradient_preconditions(event))
 
     payload = {
-      primary_color: 11_127_295,
+      color: 11_127_295,
       tertiary_color: 16_761_760,
       secondary_color: 16_759_788
     }
@@ -187,7 +187,7 @@ module Boosters
 
     ui.modify_overflow_menu_item(
       "booster_gradient_set_custom",
-      label: "Apply Gradient"
+      label: "Create Gradient"
     )
 
     ui.modify_overflow_menu_item(
@@ -212,15 +212,14 @@ module Boosters
   def self.booster_role_gradient_set_custom(event)
     return unless (role = booster_role_gradient_preconditions(event))
 
-    primary_no_default = role.tertiary_color || role.color.to_i.zero?
-    secondary_no_default = role.tertiary_color || !role.secondary_color
+    no_default = role.tertiary_color || !role.secondary_color
 
-    event.show_modal(title: "Role Gradient", custom_id: "booster_role_gradient") do |modal|
+    event.show_modal(title: "Custom Gradient", custom_id: "booster_role_gradient") do |modal|
       modal.label(label: "Start Color", description: "The color on the left side of the gradient.") do |label|
         label.color_picker(
           required: true,
           custom_id: "primary",
-          default: primary_no_default ? nil : role.color
+          default: no_default ? nil : role.color
         )
       end
 
@@ -228,7 +227,7 @@ module Boosters
         label.color_picker(
           required: true,
           custom_id: "secondary",
-          default: secondary_no_default ? nil : role.secondary_color
+          default: no_default ? nil : role.secondary_color
         )
       end
     end

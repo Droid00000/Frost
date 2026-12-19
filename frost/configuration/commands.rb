@@ -28,7 +28,7 @@ module Frost::Commands
     end
 
     bot.create_application_command(:time, "View the current time.", contexts: %i[guild bot_dm private_channel], integration_types: %i[user guild], queue: true) do |option|
-      option.string(:timezone, "The timezone to view the time in.", required: true, autocomplete: true, max: 100)
+      option.string(:timezone, "The timezone to view the time in.", required: true, autocomplete: true, max: 65)
     end
 
     if (guild_id = ENV.fetch("GUILD", nil))

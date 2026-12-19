@@ -67,7 +67,7 @@ module Boosters
                 style: :default,
                 emoji: 1_580_065_494_923_219_004,
                 custom_id: "booster_gradient_set_custom",
-                label: "#{gradient ? 'Edit' : 'Apply'} Gradient"
+                label: "#{gradient ? 'Edit' : 'Create'} Gradient"
               )
 
               menu.item(

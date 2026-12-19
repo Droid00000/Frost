@@ -45,7 +45,7 @@ module Boosters
 
   # Content for different pages.
   ELEMENTS = Frost::Utilities.table(
-    HOLOGRAPHIC_CUSTOM_COLORS_UNSUPPORTED: "-# Pssst — the holographic style doesn't allow you to choose custom colors.",
+    HOLOGRAPHIC_CUSTOM_COLORS_UNSUPPORTED: "-# Pssst — the holographic style doesn't allow you to pick any custom colors.",
     HOLOGRAPHIC_GRADIENT_OVERVIEW: "**Holographic**\n-# A gradient-preset with three colors.",
     CUSTOM_GRADIENT_OVERVIEW: "**Custom**\n-# A custom gradient with two colors."
   )
