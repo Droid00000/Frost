@@ -78,6 +78,17 @@ module Celebrations
       ids&.filter_map { BOT.celebrations_cache.fetch_guild(it) } || []
     end
 
+    # Add a guild to a user, or remove it if it's already synced.
+    # @param guild_id [Guild, Integer] The guild that should be synchronized.
+    # @return [true, false, nil] Will be true if the guild was added, else false.
+    def sync_guild(guild_id)
+      guild_id = guild_id.resolve_id
+
+      sync_query = Cache::SYNC_GUILD
+
+      BOT.db.fetch(sync_query, user_id: @id, guild_id:).first&.[](:added)
+    end
+
     # @!visibility private
     def update_state(new_state)
       @id = new_state[:user_id]

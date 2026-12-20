@@ -10,7 +10,13 @@ module Celebrations
     INVALID_CONFIGURE_TARGET_MANAGED_ROLE: "A role managed by an integration cannot be the birthday role.",
     GUILD_UNCONFIGURED: "This server hasn't enabled birthday perks.",
     CONFIGURE_SUCCESS_CREATE: "Birthday perks have been successfully enabled.",
-    CONFIGURE_SUCCESS_UPDATE: "Birthday perks have been successfully updated."
+    CONFIGURE_SUCCESS_UPDATE: "Birthday perks have been successfully updated.",
+    INVALID_BIRTHDATE: "Please provide a valid date.",
+    INVALID_TIMEZONE: "Please provide a valid timezone.",
+    BIRTHDATE_CREATE_SUCCESS: "Successfully added your birthday.",
+    BIRTHDATE_UPDATE_SUCCESS: "Successfully updated your birthday.",
+    USER_BIRTHDATE_UNCONFIGURED: "You haven't added your birthday.",
+    BIRTHDATE_DELETE_SUCCESS: "Successfully deleted your birthday."
   )
 
   # Default timezones for autocomplete.
