@@ -28,7 +28,7 @@ module EventRoles
     # EPHEMERAL and IS_COMPONENTS_V2 message flags.
     flags = (1 << 6) | (1 << 15)
 
-    event.respond(flags: flags) do |_, ui|
+    event.respond(flags: flags, **BOT.no_mentions) do |_, ui|
       container = add_roles_ui(ui, guild_roles, event.user)
 
       menu = {
@@ -95,7 +95,7 @@ module EventRoles
     # EPHEMERAL and IS_COMPONENTS_V2 message flags.
     flags = (1 << 6) | (1 << 15)
 
-    event.update_message(flags: flags) do |_, ui|
+    event.update_message(flags: flags, **BOT.no_mentions) do |_, ui|
       container = add_roles_ui(ui, guild_roles, event.user)
 
       menu = {

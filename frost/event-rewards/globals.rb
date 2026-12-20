@@ -413,7 +413,9 @@ module EventRoles
     end
 
     view.container do |container|
-      container.text_display(content: "### Event Roles")
+      container.text_display(
+        content: "### **Event Roles**"
+      )
 
       container.separator(divider: true, spacing: :small)
 
