@@ -40,6 +40,11 @@ module Boosters
       return
     end
 
+    if role >= event.guild.current_bot.highest_role
+      event.edit_response(content: REPLY.BOOSTER_ROLE_GRADIENT_BOT_MAX_ROLE_BELOW)
+      return
+    end
+
     # EPHEMERAL and IS_COMPONENTS_V2 message flags.
     flags = (1 << 6) | (1 << 15)
 

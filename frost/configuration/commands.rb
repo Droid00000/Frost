@@ -80,13 +80,13 @@ module Frost::Commands
         group.subcommand(:claim, "Claim your custom booster role.") do |option|
           option.string(:name, "Provide a name for your role.", required: true, max: 100)
           option.string(:color, "Provide a HEX color for your role.", required: true, min: 3, max: 16)
-          option.string(:icon, "Provide an emoji for your role icon.", required: false, max: 160)
+          option.string(:icon, "Provide an emoji for your role icon.", required: false, max: 90)
         end
 
         group.subcommand(:edit, "Edit your custom booster role.") do |option|
           option.string(:name, "Provide a name for your role.", required: false, max: 100)
           option.string(:color, "Provide a HEX color for your role.", required: false, min: 3, max: 16)
-          option.string(:icon, "Provide an emoji for your role icon.", required: false, max: 160)
+          option.string(:icon, "Provide an emoji for your role icon.", required: false, max: 90)
         end
 
         group.subcommand(:delete, "Delete your custom booster role.")

@@ -30,6 +30,11 @@ module Boosters
       return
     end
 
+    if role >= event.guild.current_bot.highest_role
+      event.edit_response(content: REPLY.BOOSTER_ROLE_EDIT_BOT_MAX_ROLE_BELOW)
+      return
+    end
+
     if invalid_role_name?(event.options[:name])
       event.edit_response(content: REPLY.BOOSTER_ROLE_NAME_DISALLOWED)
       return

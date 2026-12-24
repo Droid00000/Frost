@@ -61,6 +61,14 @@ module Boosters
       return
     end
 
+    if role >= event.guild.current_bot.highest_role
+      event.respond(
+        content: REPLY.BOOSTER_ROLE_EDIT_BOT_MAX_ROLE_BELOW, ephemeral: true
+      )
+
+      return
+    end
+
     role
   end
 

@@ -77,9 +77,6 @@ CREATE TABLE IF NOT EXISTS automod_settings (
   exempt_channels BIGINT[] NOT NULL
 );
 
--- Index for the `user_birthdays` table.
-CREATE INDEX user_birthday_guilds ON user_birthdays USING GIN (guilds);
-
 -- Foreign key for the `event_users` table.
 ALTER TABLE event_users ADD CONSTRAINT event_users_fkey FOREIGN KEY (role_id) REFERENCES event_roles(role_id) ON DELETE CASCADE;
 
