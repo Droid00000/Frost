@@ -5,7 +5,6 @@ require "sequel"
 require "discordrb"
 require "tzinfo/data"
 require "unicode/emoji"
-require "concurrent-ruby"
 require "rufus-scheduler"
 require "selenium-webdriver"
 
@@ -62,7 +61,7 @@ module Frost
       loop do
         sleep(900)
 
-        next if (messages = LOG_MESSAGES.shift(5000)).empty?
+        next if (messages = LOG_MESSAGES.shift(50000)).empty?
 
         File.write("logs.txt", messages.join("\n") << "\n", mode: "a")
       end
@@ -80,13 +79,14 @@ module Frost
   class Locker
     # @!visibility private
     def initialize
-      @map = Concurrent::Map.new
+      @hash = {}
+      @lock = Mutex.new
     end
 
     # Similar to Mutex#synchronize except it locks using a key.
     # @param key [Object] Anything that can be used as a hash key.
     def synchronize(key, &)
-      @map.compute_if_absent(key) { Mutex.new }.synchronize(&)
+      @lock.synchronize { @hash[key] ||= Mutex.new }.synchronize(&)
     end
   end
 
@@ -268,6 +268,8 @@ end
 BOT = Frost::Tundra.new
 
 Rufus::Scheduler.singleton(max_work_threads: 8)
+
+Rufus::Scheduler.singleton.stderr = Frost::SimpleLogger
 
 Discordrb::LOGGER.streams = [Frost::SimpleLogger, $stdout]
 
