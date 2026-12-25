@@ -102,12 +102,12 @@ module Frost::Commands
 
         group.subcommand(:remove, "Remove a booster from this server.") do |option|
           option.user(:target, "The booster to remove from this server.", required: true)
-          option.boolean(:prune, "Whether to delete the member's booster role.", required: true)
+          option.boolean(:purge, "Whether to delete the member's booster role.", required: true)
         end
 
         group.subcommand(:ban, "Ban a member from using booster perks.") do |option|
           option.user(:target, "The member to ban from this server.", required: true)
-          option.boolean(:prune, "Whether to delete the member's booster role.", required: true)
+          option.boolean(:purge, "Whether to delete the member's booster role.", required: true)
         end
 
         group.subcommand(:unban, "Unban a member from using booster perks.") do |option|

@@ -25,7 +25,7 @@ module EventRoles
       return
     end
 
-    bot_max_role = event.guild.current_bot.highest_role
+    bot_max_role = event.guild.current_bot.top_role
 
     if bot_max_role < guild_role
       event.send_message(content: REPLY.BOT_MAX_ROLE_BELOW_TARGET, ephemeral: true)

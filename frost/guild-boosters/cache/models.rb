@@ -179,12 +179,14 @@ module Boosters
 
           role = guild.role(booster.role_id)
 
-          next if role && role >= guild.current_bot.highest_role
+          next if role && role >= guild.current_bot.top_role
 
           begin
             role&.delete(reason: "Booster Roles (ID: #{booster.id})")
-          rescue Discordrb::Errors
-            Frost::SimpleLogger.puts("Booster role deletion failed (ID: #{role.id})")
+          rescue Discordrb::Errors => e
+            Frost::SimpleLogger.puts(
+              "Booster role deletion failed (ID: #{role.id}) (Raw: #{e.raw})"
+            )
           end
 
           tombstones << booster
@@ -196,12 +198,14 @@ module Boosters
 
           role = guild.role(booster.role_id)
 
-          next if role && role >= guild.current_bot.highest_role
+          next if role && role >= guild.current_bot.top_role
 
           begin
             role&.delete(reason: "Booster Roles (ID: #{booster.id})")
-          rescue Discordrb::Errors
-            Frost::SimpleLogger.puts("Booster role deletion failed (ID: #{role.id})")
+          rescue Discordrb::Errors => e
+            Frost::SimpleLogger.puts(
+              "Booster role deletion failed (ID: #{role.id}) (Raw: #{e.raw})"
+            )
           end
 
           tombstones << booster

@@ -47,7 +47,7 @@ module Boosters
       return
     end
 
-    if hoist_role >= event.guild.current_bot.highest_role
+    if hoist_role >= event.guild.current_bot.top_role
       event.edit_response(content: REPLY.BOT_MAX_ROLE_BELOW_HOIST_ROLE)
       return
     end

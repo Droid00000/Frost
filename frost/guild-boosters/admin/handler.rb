@@ -3,7 +3,7 @@
 module BoosterCommands
   extend Discordrb::EventContainer
 
-  modal_submit(custom_id: "booster_settings") do |event|
+  modal_submit(custom_id: /booster_settings\d+/) do |event|
     event.defer(ephemeral: true)
     Boosters.settings_modal_submit(event)
   end

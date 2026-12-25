@@ -3,9 +3,9 @@
 module Boosters
   # Interaction responses.
   REPLY = Frost::Utilities.table(
-    BOOSTER_ROLE_CLAIM_SUCCESSFUL: "Your role has been created! You can always edit your role using the </booster role edit:1386237785865850941> command. <:AnyaPeek_Enzo:1276327731113627679>",
-    GUILD_MISSING_ENHANCED_ROLE_COLORS: "This server hasn't enabled [enhanced role styles](<https://support.discord.com/hc/en-us/articles/31444213087255-Enhanced-Role-Styles>).",
-    BOOSTER_ROLE_NOT_FOUND: "Your role couldn't be found. Please use the </booster role claim:1386237785865850941> command to claim your role.",
+    BOOSTER_ROLE_CLAIM_SUCCESSFUL: "Your role has been created! You can always edit your role using the </booster role edit:1443865866218377277> command. <:AnyaPeek_Enzo:1276327731113627679>",
+    GUILD_MISSING_ENHANCED_ROLE_COLORS: "This server hasn't enabled [Enhanced Role Styles](<https://support.discord.com/hc/en-us/articles/31444213087255-Enhanced-Role-Styles>).",
+    BOOSTER_ROLE_NOT_FOUND: "Your role couldn't be found. Please use the </booster role claim:1443865866218377277> command to claim your role.",
     BOOSTER_ROLE_DELETE_SUCCESSFUL: "Your role has been successfully deleted! <a:YorClap_Maomao:1287269908157038592>",
     BOOSTER_ROLE_EDIT_SUCCESSFUL: "Your role has been successfully edited! <a:LoidClap_Maomao:1276327798104920175>",
     BOOSTER_ROLE_DELETE_BOT_MAX_ROLE_BELOW: "Your role couldn't be deleted. The bot's top role isn't high enough.",
@@ -121,7 +121,7 @@ module Boosters
   CUSTOM_DISCORD_EMOJI_REGEX = /<a?:\w{2,32}:(\d{15,55})>/
 
   # Regex for matching reset-like terms.
-  RESET_ROLE_FIELD_REGEX = /^\s*(?:remove|off|disable|delete|null|nil|reset)\s*$/i
+  RESET_ROLE_FIELD_REGEX = /^\s*(?:remove|off|disable|delete|null|nil|reset|none|remove\s+this)\s*$/i
 
   # Regex for matching offensive language.
   ROLE_NAME_REGEX = /fag|f@g|bitch|b1tch|faggot|whore|wh0re|tranny|tr@nny|nigger|nigga|faggot|nibba|n1g|n1gger|nigaboo|n1gga|n i g g e r|n i g g a|@everyone|r34|porn|hentai|sakimichan|patron only|pornhub|\.gg|xxxvideos|xvideos|retard|retarded|porno|deepfake|erection|thirst trap|erection|khyleri|dyke|anus|anal|blowjob|boner|cum|chink|chinky|paki|futanari|titjob|boobjob|scat|jizz|gangbang|chingchong|ziggaboo|mexcrement|kill yourself|kys|clit|orgasm|semen|foreskin|cock|ahegao|pedophile|pedophille|autist|pedos|gook|negro|\brape|raper\b|rapist|slut|fellatio|cuck|\.com|\.org|\.net|pussy|penis|uterus|cnc|bdsm|cunt|kink|kinky|discord\.gg|join my server|thighs|th1ghs|smut|wanker|vulva|wank|titty|topless|\btit\b|tits|swinger|hitler|swastika|strapon|spooge|jizz|shibari|cumshot|shemale|sex|chaturbate|scat|masochist|scissoring|schlong|shibari|sadism|raping|queef|pornography|pissing|pegging|pegged|paedophile|orgy|pedobear|ponyplay|nympho|nudes|nude|octopussy|omorashi|masturbate|milf|dilf|lolita|missionary|missionary style|m!ssionary style|m!ss!onary style|m!ss!0nary style|d0ggy style| kike|incest|nhentai|jailbait|handjob|g-spot|futanari|fisting|fingering|femdom|squirting|ecchi|ejaculation|erotic|doggiestyle|doggy style|doggystyle|deepthroat|date rape|daterape|dildo|clit|clitoris|camgirl|camslut|camwhore|butthole|anal|bitches|black cock|erotic|disboard|invite\.gg|higger|nate higgers|gooner|kys|kms|s3x|\btrump\b|epstein|ep$tein/i

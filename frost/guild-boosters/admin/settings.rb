@@ -13,8 +13,8 @@ module Boosters
     gradient_colors_default = settings ? !settings.no_gradient? : true
     role_default = settings && event.guild.role(settings.role_id) ? [settings.role_id] : nil
 
-    event.show_modal(title: "Settings", custom_id: "booster_settings") do |ui|
-      ui.label(label: "Role", description: "The role that all booster roles should be moved above.") do |label|
+    event.show_modal(title: "Settings", custom_id: "booster_settings#{event.interaction.id}") do |modal|
+      modal.label(label: "Role", description: "The role that all booster roles should be moved above.") do |label|
         label.role_select(
           max_values: 1,
           required: true,
@@ -23,7 +23,7 @@ module Boosters
         )
       end
 
-      ui.label(label: "Features") do |label|
+      modal.label(label: "Features") do |label|
         label.checkbox_group(custom_id: "features", required: false) do |group|
           group.checkbox(
             label: "External Icons",
@@ -64,7 +64,7 @@ module Boosters
       return
     end
 
-    if selected_role >= event.guild.current_bot.highest_role
+    if selected_role >= event.guild.current_bot.top_role
       event.edit_response(content: REPLY.BOT_MAX_ROLE_BELOW_CONFIGURE_TARGET)
       return
     end

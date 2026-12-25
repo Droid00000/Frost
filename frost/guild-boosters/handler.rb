@@ -11,7 +11,7 @@ module BoosterCommands
     Boosters.booster_role_gradient_set_custom(event)
   end
 
-  overflow_menu(custom_id: /booster_gradient_delete./) do |event|
+  overflow_menu(custom_id: /booster_gradient_delete\d/) do |event|
     Boosters.booster_role_gradient_reset(event)
   end
 

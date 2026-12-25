@@ -12,7 +12,7 @@ module Celebrations
     role_default = settings && event.guild.role(settings.role_id) ? [settings.role_id] : nil
     channel_default = settings && event.bot.channel(settings.channel_id) ? [settings.channel_id] : nil
 
-    event.show_modal(title: "Settings", custom_id: "birthday_settings") do |modal|
+    event.show_modal(title: "Settings", custom_id: "birthday_settings#{event.interaction.id}") do |modal|
       modal.label(label: "Role", description: "The role that members should be given on their birthday.") do |label|
         label.role_select(
           max_values: 1,

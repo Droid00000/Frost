@@ -8,11 +8,6 @@ module Boosters
       return
     end
 
-    unless event.guild_features.include?(:ENHANCED_ROLE_COLORS)
-      event.edit_response(content: REPLY.GUILD_MISSING_ENHANCED_ROLE_COLORS)
-      return
-    end
-
     unless event.guild.bot.can_manage_roles?
       event.edit_response(content: REPLY.BOT_MISSING_PERMISSIONS)
       return
@@ -33,6 +28,11 @@ module Boosters
       return
     end
 
+    unless event.guild_features.include?(:ENHANCED_ROLE_COLORS)
+      event.edit_response(content: REPLY.GUILD_MISSING_ENHANCED_ROLE_COLORS)
+      return
+    end
+
     booster = settings.fetch_booster(event.user.id)
 
     if !booster || !(role = event.guild.role(booster.role_id))
@@ -40,7 +40,7 @@ module Boosters
       return
     end
 
-    if role >= event.guild.current_bot.highest_role
+    if role >= event.guild.current_bot.top_role
       event.edit_response(content: REPLY.BOOSTER_ROLE_GRADIENT_BOT_MAX_ROLE_BELOW)
       return
     end

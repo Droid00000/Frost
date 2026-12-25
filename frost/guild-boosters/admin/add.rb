@@ -36,12 +36,12 @@ module Boosters
       return
     end
 
-    if role >= event.user.highest_role
+    if role >= event.user.top_role
       event.edit_response(content: REPLY.BOOSTER_ADMIN_ADD_INVALID_ROLE_USER_MAX_ROLE_BELOW)
       return
     end
 
-    if role >= event.guild.current_bot.highest_role
+    if role >= event.guild.current_bot.top_role
       event.edit_response(content: REPLY.BOOSTER_ADMIN_ADD_INVALID_ROLE_BOT_MAX_ROLE_BELOW)
       return
     end

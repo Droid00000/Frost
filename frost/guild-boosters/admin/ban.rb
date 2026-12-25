@@ -20,20 +20,6 @@ module Boosters
       return
     end
 
-    booster = settings.fetch_booster(user_id)
-    manage_roles = event.guild.current_bot.can_manage_roles?
-
-    if event.options[:prune] && booster && manage_roles
-      role = event.guild.role(booster.role_id)
-      bot_max = event.guild.current_bot.top_role
-
-      if role && (role < event.user.top_role) && (role < bot_max)
-        role.delete(
-          reason: "Booster Roles (Moderator: #{event.user.id})"
-        )
-      end
-    end
-
     begin
       settings.create_bans(
         users: [user_id],
@@ -43,6 +29,24 @@ module Boosters
       success = true
     rescue Sequel::ForeignKeyConstraintViolation
       success = false
+    end
+
+    if success && event.options[:purge]
+      booster = settings.fetch_booster(user_id)
+      manage_roles = event.guild.current_bot.can_manage_roles?
+
+      if booster && manage_roles
+        role = event.guild.role(booster.role_id)
+        bot_max = event.guild.current_bot.top_role
+
+        if role && (role < event.user.top_role) && (role < bot_max)
+          role.delete(
+            reason: "Booster Roles (Moderator: #{event.user.id})"
+          )
+
+          settings.delete_booster(id: user_id, version: booster.version)
+        end
+      end
     end
 
     if success

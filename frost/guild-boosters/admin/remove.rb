@@ -14,13 +14,9 @@ module Boosters
     end
 
     user_id = event.options[:target].to_i
+    booster = settings.fetch_booster(user_id)
 
-    unless (booster = settings.fetch_booster(user_id))
-      event.edit_response(content: REPLY.BOOSTER_ADMIN_DELETE_FAILURE)
-      return
-    end
-
-    if event.options[:prune]
+    if event.options[:purge] && booster
       role = event.guild.role(booster.role_id)
       bot_max = event.guild.current_bot.top_role
 

@@ -3,7 +3,7 @@
 module CelebrationCommands
   extend Discordrb::EventContainer
 
-  modal_submit(custom_id: "birthday_settings") do |event|
+  modal_submit(custom_id: /birthday_settings\d+/) do |event|
     event.defer(ephemeral: true)
     Celebrations.settings_modal_submit(event)
   end

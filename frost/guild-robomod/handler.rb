@@ -12,7 +12,7 @@ module ModerationCommands
     Moderation.robomod_disable(event)
   end
 
-  modal_submit(custom_id: "robomod_settings") do |event|
+  modal_submit(custom_id: /robomod_settings\d+/) do |event|
     event.defer(ephemeral: true)
     Moderation.settings_modal_submit(event)
   end

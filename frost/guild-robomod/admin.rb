@@ -14,7 +14,7 @@ module Moderation
       alert_channel_default = event.bot.channel(settings.channel_id) ? [settings.channel_id] : nil
     end
 
-    event.show_modal(title: "Settings", custom_id: "robomod_settings") do |modal|
+    event.show_modal(title: "Settings", custom_id: "robomod_settings#{event.interaction.id}") do |modal|
       modal.label(label: "Alert Channel", description: "The channel where spam alerts should be sent.") do |label|
         label.channel_select(
           max_values: 1,
@@ -74,7 +74,7 @@ module Moderation
     exempt_channels = event.find_component("exempt_channels")&.values
 
     unless event.user.owner?
-      max_role = event.user.highest_role
+      max_role = event.user.top_role
 
       role = exempt_roles&.find do |role_id|
         (role = event.guild.role(role_id)) && role >= max_role

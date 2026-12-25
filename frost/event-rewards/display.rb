@@ -3,7 +3,7 @@
 module EventRoles
   # View a user's event roles.
   def self.event_roles_locker(event)
-    bot_max = event.guild.current_bot.highest_role
+    bot_max = event.guild.current_bot.top_role
 
     roles = event.guild.roles.select do |role|
       next if role > bot_max
@@ -63,7 +63,7 @@ module EventRoles
 
   # View the next page of a user's event roles.
   def self.event_roles_locker_menu(event)
-    bot_max = event.guild.current_bot.highest_role
+    bot_max = event.guild.current_bot.top_role
 
     roles = event.guild.roles.select do |role|
       next if role > bot_max
